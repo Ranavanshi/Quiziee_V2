@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEET PYQ Practice</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2a4fd6">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#14213d;--muted:#5b6784;--line:#d5dcea;--accent:#2a4fd6;--on:#fff;--good:#1b8a5a;--goodbg:#dff5ea;--bad:#c23b3b;--badbg:#fbe3e3}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0f1524;--card:#1a2238;--ink:#eef1fa;--muted:#9aa5c4;--line:#2d3858;--accent:#7c9bff;--on:#0f1524;--good:#5fd6a0;--goodbg:#17382b;--bad:#ff8a8a;--badbg:#3d1c1f}}
+:root[data-theme=dark]{--bg:#0f1524;--card:#1a2238;--ink:#eef1fa;--muted:#9aa5c4;--line:#2d3858;--accent:#7c9bff;--on:#0f1524;--good:#5fd6a0;--goodbg:#17382b;--bad:#ff8a8a;--badbg:#3d1c1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;display:flex;justify-content:center}
+main{width:100%;max-width:600px;padding:20px 16px 40px}
+h1{font-size:21px;line-height:1.4;margin:0 0 14px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin:10px 0 14px}
+.opt,.btn,select{font:inherit;font-size:16px}
+.opt{display:block;width:100%;text-align:left;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;cursor:pointer;min-height:52px}
+.opt.right{background:var(--goodbg);border-color:var(--good)}.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.letters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.letters .opt{text-align:center;font-weight:700;margin:0;font-size:20px}
+.btn{display:block;width:100%;font-weight:700;background:var(--accent);color:var(--on);border:0;border-radius:12px;padding:13px;cursor:pointer;margin-top:8px;text-align:center}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+select{width:100%;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin:4px 0 14px}
+label{font-size:14px;color:var(--muted)}
+.note{min-height:22px;font-weight:600;margin:4px 0 8px}.good{color:var(--good)}.bad{color:var(--bad)}
+.qwrap{overflow-x:auto;margin:0 0 14px}
+.qimg{display:block;width:100%;height:auto;background:#fff;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
+.qimg.zoom{width:190%;max-width:none;cursor:zoom-out}
+.score{font-size:54px;font-weight:800;text-align:center;margin:10px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+.info{color:var(--muted);font-size:14px;margin:0 0 14px;line-height:1.5}
+.star{font-size:26px;line-height:1;background:none;border:0;color:var(--muted);cursor:pointer;padding:0 4px}.star.on{color:#e5a000}
+#tm{color:var(--accent);margin-left:8px}#tm.low{color:var(--bad)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:12px}
+#grid button{font:inherit;font-size:14px;padding:9px 0;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#grid .g{background:var(--goodbg);border-color:var(--good)}#grid .r{background:var(--badbg);border-color:var(--bad)}#grid .cur{outline:3px solid var(--accent)}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px}
+.rv .o{padding:6px 8px;border-radius:8px;margin-top:6px;font-size:15px}.rv .o.right{background:var(--goodbg)}.rv .o.wrong{background:var(--badbg)}
+.top{display:flex;justify-content:flex-end}.top button{font:inherit;font-size:13px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:5px 12px;cursor:pointer}
+.in{width:100%;padding:12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;margin:4px 0 12px}
+.top{gap:8px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;font-size:13px;color:var(--muted)}
+.card b{display:block;font-size:24px;color:var(--ink)}
+.chart{width:100%;height:110px;display:block;margin:6px 0 14px}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;font-size:14px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="firebase-config.js"></script>
+<script>
+/* Data: data/index.json lists papers; each is data/<id>.json. Question: id, paper, year, n, subject, q, options[4],
+   answer (0-3), answers (optional list, any accepted), image, imageOnly, outOfSyllabus. */
+var app=document.getElementById("app"),INDEX=[],POOL={},Q=[],i=0,picks=[];
+function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
+function shuffle(a){for(var n=a.length-1;n>0;n--){var j=Math.floor(Math.random()*(n+1)),t=a[n];a[n]=a[j];a[j]=t}return a}
+function isRight(x,k){return x.answers?x.answers.indexOf(k)>=0:k===x.answer}
+function ls(k,d){try{return JSON.parse(localStorage.getItem(k)||d)}catch(e){return JSON.parse(d)}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var BM=ls("neetBM","[]"),WR=ls("neetWR","[]"),TH=ls("neetTheme",'"auto"');
+function addTo(a,id,key){if(a.indexOf(id)<0){a.push(id);sv(key,a);cloudSave()}}
+function delFrom(a,id,key){var p=a.indexOf(id);if(p>=0){a.splice(p,1);sv(key,a);cloudSave()}}
+function theme(){if(TH==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",TH)}
+theme();
+/* Timer: off | up | down (1 min per question) */
+var T={mode:"off",secs:0,limit:0,h:null};
+function fmt(s){s=Math.max(0,s);var h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return(h?h+":":"")+(h&&m<10?"0":"")+m+":"+(r<10?"0":"")+r}
+function elapsed(){return T.mode==="down"?T.limit-T.secs:T.secs}
+function stopTimer(){clearInterval(T.h);T.h=null}
+function showTm(){var e=document.getElementById("tm");if(!e||T.mode==="off")return;e.textContent=fmt(T.secs);e.className=(T.mode==="down"&&T.secs<=60)?"low":""}
+function startTimer(mode,n){
+  stopTimer();T.mode=mode;T.limit=n*60;T.secs=mode==="down"?T.limit:0;
+  if(mode==="off")return;
+  T.h=setInterval(function(){
+    if(T.mode==="down"){T.secs--;if(T.secs<=0){T.secs=0;stopTimer();result();return}}else T.secs++;
+    showTm();
+  },1000);
+}
+
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+/* ---------- Login, dashboard, saved results (Firebase) ---------- */
+var USER=null,DB=null,AUTH=null,GUEST=false,SAVED=false,PAPER="ALL",SUBJ="All";
+function cloudSave(){if(USER&&DB)DB.collection("users").doc(USER.uid).set({bm:BM,wr:WR},{merge:true}).catch(function(){})}
+function loadScript(u){return new Promise(function(ok,no){var e=document.createElement("script");e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e)})}
+function boot(){
+  if(!window.FIREBASE_CONFIG){home();return}
+  app.innerHTML='<p class="info">Loading...</p>';
+  var base="https://www.gstatic.com/firebasejs/10.12.2/";
+  loadScript(base+"firebase-app-compat.js").then(function(){return loadScript(base+"firebase-auth-compat.js")})
+  .then(function(){return loadScript(base+"firebase-firestore-compat.js")})
+  .then(function(){
+    firebase.initializeApp(window.FIREBASE_CONFIG);AUTH=firebase.auth();DB=firebase.firestore();
+    AUTH.onAuthStateChanged(function(u){
+      USER=u;
+      if(u){
+        DB.collection("users").doc(u.uid).get().then(function(d){
+          if(d.exists){var x=d.data();
+            (x.bm||[]).forEach(function(id){if(BM.indexOf(id)<0)BM.push(id)});
+            (x.wr||[]).forEach(function(id){if(WR.indexOf(id)<0)WR.push(id)});
+            sv("neetBM",BM);sv("neetWR",WR)}
+          cloudSave();
+        }).catch(function(){}).then(dash);
+      }else if(!GUEST)authScreen();
+    });
+  }).catch(function(){home()});
+}
+function friendly(e){
+  var c=e&&e.code||"";
+  if(/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c))return "Wrong email or password.";
+  if(c==="auth/email-already-in-use")return "This email already has an account. Log in instead.";
+  if(c==="auth/weak-password")return "Password must be at least 6 characters.";
+  if(c==="auth/invalid-email")return "That email address is not valid.";
+  if(c==="auth/network-request-failed")return "No internet connection.";
+  if(c==="auth/unauthorized-domain")return "This website address is not allowed yet. Add it under Authentication > Settings > Authorized domains.";
+  return (e&&e.message)||"Something went wrong.";
+}
+function authScreen(msg){
+  var signup=false;
+  function draw(){
+    app.innerHTML='<h1>NEET PYQ Practice</h1><p class="info">Log in to save your results and see your progress.</p>'+
+      (signup?'<label>Name</label><input id="nm" class="in" autocomplete="name">':'')+
+      '<label>Email</label><input id="em" class="in" type="email" autocomplete="email">'+
+      '<label>Password</label><input id="pw" class="in" type="password" autocomplete="'+(signup?'new-password':'current-password')+'">'+
+      '<div class="note bad" id="er">'+esc(msg||"")+'</div>'+
+      '<button class="btn" id="ok">'+(signup?'Create account':'Log in')+'</button>'+
+      '<button class="btn alt" id="sw">'+(signup?'I already have an account':'Create new account')+'</button>'+
+      (signup?'':'<button class="btn alt" id="fg">Forgot password</button>')+
+      '<button class="btn alt" id="gs">Continue without login</button>';
+    msg="";
+    var er=document.getElementById("er");
+    function fail(e){er.className="note bad";er.textContent=friendly(e)}
+    document.getElementById("ok").onclick=function(){
+      var em=document.getElementById("em").value.trim(),pw=document.getElementById("pw").value,nm=signup?document.getElementById("nm").value.trim():"";
+      if(!em||pw.length<6){er.className="note bad";er.textContent="Enter your email and a password of at least 6 characters.";return}
+      this.disabled=true;
+      if(signup)AUTH.createUserWithEmailAndPassword(em,pw).then(function(cr){return cr.user.updateProfile({displayName:nm||em.split("@")[0]})}).then(function(){USER=AUTH.currentUser;dash()}).catch(function(e){draw();fail(e)});
+      else AUTH.signInWithEmailAndPassword(em,pw).catch(function(e){document.getElementById("ok").disabled=false;fail(e)});
+    };
+    document.getElementById("sw").onclick=function(){signup=!signup;draw()};
+    var fg=document.getElementById("fg");
+    if(fg)fg.onclick=function(){
+      var em=document.getElementById("em").value.trim();
+      if(!em){er.className="note bad";er.textContent="Type your email first.";return}
+      AUTH.sendPasswordResetEmail(em).then(function(){er.className="note good";er.textContent="Password reset email sent. Check your inbox."}).catch(fail);
+    };
+    document.getElementById("gs").onclick=function(){GUEST=true;home()};
+  }
+  draw();
+}
+function paperTitle(id){var p=INDEX.filter(function(x){return x.id===id})[0];return p?p.title:"All papers"}
+function dash(){
+  if(!USER){home();return}
+  var name=USER.displayName||(USER.email||"").split("@")[0];
+  app.innerHTML='<div class="top"><button id="th2">Theme: '+TH+'</button><button id="lo">Log out</button></div><h1>Hi, '+esc(name)+'</h1>'+
+    '<button class="btn" id="st">Start practice</button><div id="dl" class="info" style="margin-top:14px">Loading your results...</div>';
+  document.getElementById("st").onclick=home;
+  document.getElementById("th2").onclick=function(){TH=TH==="auto"?"dark":TH==="dark"?"light":"auto";sv("neetTheme",TH);theme();this.textContent="Theme: "+TH};
+  document.getElementById("lo").onclick=function(){GUEST=false;AUTH.signOut()};
+  DB.collection("users").doc(USER.uid).collection("attempts").orderBy("tsMs","desc").limit(100).get().then(function(sn){
+    var A=sn.docs.map(function(d){return d.data()}),dl=document.getElementById("dl");
+    if(!A.length){dl.textContent="No results yet. Finish a practice set and it will appear here.";return}
+    var tq=0,tc=0,best=-1,sum=0,bySub={};
+    A.forEach(function(a){
+      tq+=a.total;tc+=a.correct;var p=a.max?a.marks/a.max*100:0;sum+=p;if(p>best)best=p;
+      Object.keys(a.by||{}).forEach(function(k){var r=bySub[k]||(bySub[k]={c:0,t:0});r.c+=a.by[k].c;r.t+=a.by[k].t});
+    });
+    var last=A.slice(0,10).reverse(),bw=300/last.length,bars=last.map(function(a,k){
+      var p=Math.max(0,a.max?a.marks/a.max*100:0),h=p*0.9;
+      return '<rect x="'+(k*bw+3)+'" y="'+(100-h)+'" width="'+(bw-6)+'" height="'+h+'" rx="3" fill="var(--accent)"><title>'+Math.round(p)+'%</title></rect>';
+    }).join('');
+    dl.className="";dl.style.marginTop="14px";
+    dl.innerHTML='<div class="cards"><div class="card"><b>'+A.length+'</b>Practice sets</div><div class="card"><b>'+tq+'</b>Questions done</div>'+
+      '<div class="card"><b>'+Math.round(tc/tq*100)+'%</b>Overall accuracy</div><div class="card"><b>'+Math.round(best)+'%</b>Best score</div></div>'+
+      '<h1 style="font-size:17px">Last '+last.length+' scores</h1><svg class="chart" viewBox="0 0 300 100" preserveAspectRatio="none">'+bars+'</svg>'+
+      '<h1 style="font-size:17px">By subject</h1><table>'+Object.keys(bySub).map(function(k){var r=bySub[k];return '<tr><td>'+esc(k)+'</td><td>'+Math.round(r.c/r.t*100)+'% ('+r.c+'/'+r.t+')</td></tr>'}).join('')+'</table>'+
+      '<h1 style="font-size:17px">Recent results</h1>'+A.slice(0,10).map(function(a){
+        return '<div class="rec"><b>'+a.marks+' / '+a.max+'</b> | '+Math.round(a.correct/a.total*100)+'% | '+esc(paperTitle(a.paper))+' | '+esc(a.subject)+'<br>'+new Date(a.tsMs).toLocaleString()+(a.secs?' | '+fmt(a.secs):'')+'</div>';
+      }).join('');
+  }).catch(function(){document.getElementById("dl").textContent="Could not load results. Check your internet and try again."});
+}
+fetch("data/index.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){INDEX=d;boot()})
+.catch(function(){app.innerHTML='<h1>NEET PYQ Practice</h1><p class="info">Could not load data/index.json. Host this folder online (or open it through a web server) with the data and img folders next to index.html.</p>'});
+
+function home(){
+  stopTimer();
+  app.innerHTML='<div class="top">'+(USER?'<button id="db">Dashboard</button>':(window.FIREBASE_CONFIG&&AUTH?'<button id="lg">Log in</button>':''))+'<button id="th">Theme: '+TH+'</button></div><h1>NEET PYQ Practice</h1><p class="info">'+INDEX.length+' papers, '+INDEX.reduce(function(a,p){return a+p.count},0)+' questions with answer keys.</p>'+
+   '<label>Paper</label><select id="pp"><option value="ALL">All papers</option>'+INDEX.map(function(p){return '<option value="'+p.id+'">'+esc(p.title)+' ('+p.count+')</option>'}).join('')+'</select>'+
+   '<label>Subject</label><select id="sub"><option value="">All subjects</option><option>Biology</option><option>Chemistry</option><option>Physics</option></select>'+
+   '<label>Number of questions</label><select id="num"><option value="0">All matching</option><option>180</option><option>90</option><option>45</option><option>20</option></select>'+
+   '<label>Timer</label><select id="tmr"><option value="off">Off</option><option value="up">Stopwatch</option><option value="down">Countdown (1 minute per question)</option></select>'+
+   '<label><input type="checkbox" id="bmo"> Only bookmarked ('+BM.length+')</label><br>'+
+   '<label><input type="checkbox" id="wro"> Only my past mistakes ('+WR.length+')</label><br>'+
+   '<label><input type="checkbox" id="shuf"> Shuffle questions</label><br>'+
+   '<label><input type="checkbox" id="oos" checked> Include out-of-syllabus questions (2021+ papers)</label>'+
+   '<button class="btn" id="go">Start</button>';
+  document.getElementById("go").onclick=begin;
+  var dbb=document.getElementById("db");if(dbb)dbb.onclick=dash;
+  var lgb=document.getElementById("lg");if(lgb)lgb.onclick=function(){GUEST=false;authScreen()};
+  var offB=document.getElementById("off");if(offB)offB.onclick=function(){
+    var st=document.getElementById("offs");
+    if(!window.caches){st.textContent="Offline saving is not supported in this browser.";return}
+    st.textContent="Preparing...";
+    loadPapers("ALL",function(all){
+      var urls=all.filter(function(x){return x.image}).map(function(x){return x.image}),done=0;
+      caches.open("neet-v2").then(function(c){
+        (function next(){
+          if(done>=urls.length){st.textContent="Saved. All "+urls.length+" pictures now work offline.";return}
+          var batch=urls.slice(done,done+8);
+          Promise.all(batch.map(function(u){return c.match(u).then(function(h){return h||c.add(u)}).catch(function(){})}))
+          .then(function(){done+=batch.length;st.textContent="Saving "+Math.min(done,urls.length)+" of "+urls.length+"...";next()});
+        })();
+      });
+    });
+  };
+  document.getElementById("th").onclick=function(){TH=TH==="auto"?"dark":TH==="dark"?"light":"auto";sv("neetTheme",TH);theme();this.textContent="Theme: "+TH};
+}
+function loadPapers(id,cb){
+  var list=id==="ALL"?INDEX:INDEX.filter(function(p){return p.id===id}),left=list.length,out=[];
+  list.forEach(function(p){
+    if(POOL[p.id]){out=out.concat(POOL[p.id]);if(--left===0)cb(out);return}
+    fetch(p.file).then(function(r){return r.json()}).then(function(d){POOL[p.id]=d;out=out.concat(d)}).catch(function(){})
+    .then(function(){if(--left===0)cb(out)});
+  });
+}
+function begin(){
+  var id=document.getElementById("pp").value,s=document.getElementById("sub").value,n=+document.getElementById("num").value,
+      sh=document.getElementById("shuf").checked,oos=document.getElementById("oos").checked,
+      bmo=document.getElementById("bmo").checked,wro=document.getElementById("wro").checked,tm=document.getElementById("tmr").value;
+  PAPER=id;SUBJ=s||"All";SAVED=false;
+  document.getElementById("go").textContent="Loading...";
+  loadPapers(id,function(all){
+    Q=all.filter(function(x){
+      if(s&&x.subject!==s)return false;
+      if(!oos&&x.outOfSyllabus)return false;
+      if(bmo||wro)return(bmo&&BM.indexOf(x.id)>=0)||(wro&&WR.indexOf(x.id)>=0);
+      return true;
+    });
+    if(sh)shuffle(Q);
+    if(n)Q=Q.slice(0,n);
+    if(!Q.length){alert("No questions match those filters.");home();return}
+    i=0;picks=[];show();startTimer(tm,Q.length);showTm();
+  });
+}
+function feedback(x,k){
+  var b=document.querySelectorAll("#o .opt"),n=document.getElementById("n");
+  b.forEach(function(e){e.disabled=true});
+  if(isRight(x,k)){b[k].classList.add("right");n.textContent="Correct! +4";n.className="note good"}
+  else{b[k].classList.add("wrong");(x.answers||[x.answer]).forEach(function(a){b[a].classList.add("right")});n.textContent="Wrong. -1";n.className="note bad"}
+}
+function show(){
+  if(i>=Q.length)return result();
+  var x=Q[i],last=i===Q.length-1;
+  app.innerHTML='<div class="bar"><i style="width:'+(picks.filter(function(p){return p!==undefined}).length/Q.length*100)+'%"></i></div>'+
+   '<div class="meta"><span>Q '+(i+1)+' of '+Q.length+'<b id="tm"></b></span><span>'+esc(x.paper.replace(/_/g," "))+' | Q'+x.n+' | '+esc(x.subject||"")+'</span><button class="star" id="st" aria-label="Bookmark"></button></div>'+
+   (x.q?'<h1>'+esc(x.q)+'</h1>':'')+(x.image?'<div class="qwrap"><img class="qimg" id="qi" src="'+esc(x.image)+'" alt="Question '+x.n+'"></div>':'')+
+   '<div id="o"></div><div class="note" id="n"></div>'+
+   '<div class="row"><button class="btn alt" id="pv">Previous</button><button class="btn" id="nx"></button></div>'+
+   '<div class="row"><button class="btn alt" id="gr">All questions</button><button class="btn alt" id="fn">Finish</button></div><div id="grid" hidden></div>';
+  var qi=document.getElementById("qi");if(qi)qi.onclick=function(){qi.classList.toggle("zoom")};
+  var st=document.getElementById("st");
+  function star(){var on=BM.indexOf(x.id)>=0;st.textContent=on?"\u2605":"\u2606";st.className="star"+(on?" on":"")}
+  star();st.onclick=function(){if(BM.indexOf(x.id)>=0)delFrom(BM,x.id,"neetBM");else addTo(BM,x.id,"neetBM");star()};
+  var box=document.getElementById("o");if(x.imageOnly)box.className="letters";
+  x.options.forEach(function(t,k){
+    var b=document.createElement("button");b.className="opt";b.textContent=x.imageOnly?"ABCD"[k]:t;
+    b.onclick=function(){
+      if(picks[i]!==undefined)return;
+      picks[i]=k;
+      if(isRight(x,k))delFrom(WR,x.id,"neetWR");else addTo(WR,x.id,"neetWR");
+      feedback(x,k);refresh();
+    };
+    box.appendChild(b);
+  });
+  var nx=document.getElementById("nx");
+  function refresh(){nx.textContent=last?"See results":(picks[i]!==undefined?"Next":"Skip")}
+  refresh();
+  if(picks[i]!==undefined)feedback(x,picks[i]);
+  nx.onclick=function(){if(last)result();else{i++;show()}};
+  var pv=document.getElementById("pv");if(i===0)pv.disabled=true;pv.onclick=function(){i--;show()};
+  document.getElementById("fn").onclick=function(){if(confirm("Finish now? Unanswered questions will count as not attempted."))result()};
+  var g=document.getElementById("grid");
+  document.getElementById("gr").onclick=function(){
+    if(!g.hidden){g.hidden=true;return}
+    g.innerHTML="";g.hidden=false;
+    Q.forEach(function(q,j){
+      var b=document.createElement("button");b.textContent=j+1;
+      var c=picks[j]===undefined?"":(isRight(q,picks[j])?"g":"r");
+      b.className=c+(j===i?" cur":"");b.onclick=function(){i=j;show()};g.appendChild(b);
+    });
+  };
+  showTm();
+}
+function makeCard(d){
+  var W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;var g=cv.getContext("2d");
+  var gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,"#2a4fd6");gr.addColorStop(1,"#6a3fd6");g.fillStyle=gr;g.fillRect(0,0,W,H);
+  function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+  function t(s,x,y,size,col,wt,al){g.font=(wt||"400")+" "+size+"px Trebuchet MS,Segoe UI,sans-serif";g.fillStyle=col;g.textAlign=al||"left";g.fillText(s,x,y)}
+  t("NEET PYQ Practice",W/2,110,52,"#ffffff","700","center");
+  t(d.name+"  |  "+d.date,W/2,165,32,"rgba(255,255,255,.85)","400","center");
+  g.fillStyle="#ffffff";rr(60,210,W-120,1030,40);g.fill();
+  t(d.label,W/2,290,34,"#5b6784","400","center");
+  t(d.marks+" / "+d.max,W/2,470,150,"#14213d","800","center");
+  t("Score (+4 right, -1 wrong)",W/2,525,30,"#5b6784","400","center");
+  var ok=d.acc>=60;g.fillStyle=ok?"#dff5ea":"#fbe3e3";rr(W/2-190,565,380,80,40);g.fill();
+  t("Accuracy "+d.acc+"%",W/2,620,42,ok?"#1b8a5a":"#c23b3b","700","center");
+  [["Correct",d.c,"#1b8a5a"],["Wrong",d.w,"#c23b3b"],["Skipped",d.sk,"#5b6784"]].forEach(function(x,k){
+    var cx=225+k*315;t(String(x[1]),cx,745,64,x[2],"800","center");t(x[0],cx,790,28,"#5b6784","400","center")});
+  if(d.time)t("Time "+d.time,W/2,850,32,"#5b6784","400","center");
+  var y=910;
+  Object.keys(d.by).slice(0,3).forEach(function(k){
+    var r=d.by[k],p=r.t?r.c/r.t:0;
+    t(k,120,y,32,"#14213d","700");t(r.c+"/"+r.t+"  ("+Math.round(p*100)+"%)",W-120,y,30,"#5b6784","400","right");
+    g.fillStyle="#d5dcea";rr(120,y+18,W-240,26,13);g.fill();
+    if(p>0){g.fillStyle="#2a4fd6";rr(120,y+18,Math.max(26,(W-240)*p),26,13);g.fill()}
+    y+=100;
+  });
+  t("Made with NEET PYQ Practice",W/2,H-45,28,"rgba(255,255,255,.85)","400","center");
+  return cv;
+}
+function result(){
+  stopTimer();
+  var c=0,w=0,sk=0,by={};
+  Q.forEach(function(x,n){var s=x.subject||"Other",r=by[s]||(by[s]={c:0,t:0});r.t++;if(picks[n]===undefined)sk++;else if(isRight(x,picks[n])){c++;r.c++}else w++});
+  if(USER&&DB&&!SAVED){SAVED=true;DB.collection("users").doc(USER.uid).collection("attempts").add({tsMs:Date.now(),total:Q.length,correct:c,wrong:w,skipped:sk,marks:c*4-w,max:Q.length*4,secs:T.mode!=="off"?elapsed():0,paper:PAPER,subject:SUBJ,by:by}).catch(function(){})}
+  app.innerHTML='<h1>Your result</h1><div class="score">'+(c*4-w)+' / '+Q.length*4+'</div>'+
+   '<p class="info" style="text-align:center">'+(T.mode!=="off"?'Time '+fmt(elapsed())+' | ':'')+c+' correct, '+w+' wrong'+(sk?', '+sk+' not attempted':'')+' (+4 right, -1 wrong) | Accuracy '+Math.round(c/Q.length*100)+'%</p>'+
+   '<table><tr><th>Subject</th><th>Correct</th></tr>'+Object.keys(by).map(function(s){return '<tr><td>'+esc(s)+'</td><td>'+by[s].c+' / '+by[s].t+'</td></tr>'}).join('')+'</table>'+
+   '<h1 style="font-size:17px">Result card</h1><img id="rc" class="qimg" style="cursor:default" alt="Result card"><div class="row"><button class="btn" id="shr">Share</button><button class="btn alt" id="sav">Save image</button></div>'+
+   (w?'<button class="btn" id="rvw">Review wrong answers ('+w+')</button>':'')+
+   '<button class="btn alt" id="re">Back to start</button>';
+  document.getElementById("re").onclick=home;
+  var cv=makeCard({name:USER?(USER.displayName||(USER.email||"").split("@")[0]):"Student",date:new Date().toLocaleDateString(),
+    label:paperTitle(PAPER)+" | "+SUBJ,marks:c*4-w,max:Q.length*4,acc:Math.round(c/Q.length*100),c:c,w:w,sk:sk,by:by,time:T.mode!=="off"?fmt(elapsed()):""});
+  var url=cv.toDataURL("image/png");document.getElementById("rc").src=url;
+  document.getElementById("sav").onclick=function(){
+    if(window.AndroidBridge){AndroidBridge.saveImage(url.split(",")[1]);return}
+    var a=document.createElement("a");a.href=url;a.download="neet-result.png";document.body.appendChild(a);a.click();a.remove();
+  };
+  document.getElementById("shr").onclick=function(){
+    cv.toBlob(function(b){
+      var f=new File([b],"neet-result.png",{type:"image/png"});
+      if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:"My NEET PYQ result"}).catch(function(){});
+      else document.getElementById("sav").click();
+    });
+  };
+  var r=document.getElementById("rvw");if(r)r.onclick=function(){review(result)};
+}
+function review(back){
+  var h='<h1>Wrong answers</h1>';
+  Q.forEach(function(x,n){
+    if(picks[n]===undefined||isRight(x,picks[n]))return;
+    var ok=(x.answers||[x.answer]).map(function(a){return "ABCD"[a]}).join(" or ");
+    h+='<div class="rv"><div class="info">'+esc(x.paper.replace(/_/g," "))+' | Q'+x.n+' | '+esc(x.subject||"")+'</div>'+(x.q?'<b>'+esc(x.q)+'</b>':'')+
+       (x.image?'<div class="qwrap"><img class="qimg" src="'+esc(x.image)+'" alt=""></div>':'');
+    if(x.imageOnly)h+='<div class="o wrong">Your answer: '+"ABCD"[picks[n]]+'</div><div class="o right">Correct answer: '+ok+'</div>';
+    else x.options.forEach(function(t,k){var c=isRight(x,k)?" right":(k===picks[n]?" wrong":"");h+='<div class="o'+c+'">'+"ABCD"[k]+". "+esc(t)+(isRight(x,k)?" (correct)":k===picks[n]?" (your answer)":"")+'</div>'});
+    h+='</div>';
+  });
+  app.innerHTML=h+'<button class="btn" id="bk">Back to result</button>';
+  document.getElementById("bk").onclick=back;
+  document.querySelectorAll(".qimg").forEach(function(im){im.onclick=function(){im.classList.toggle("zoom")}});
+}
+</script>
+</body>
+</html>
