@@ -1,1 +1,0 @@
-/* Firebase web app config for the NEET PYQ app. */
