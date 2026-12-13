@@ -60,6 +60,24 @@ table{width:100%;border-collapse:collapse;margin:14px 0}td,th{padding:8px;border
 /* Data: data/index.json lists papers; each is data/<id>.json. Question: id, paper, year, n, subject, q, options[4],
    answer (0-3), answers (optional list, any accepted), image, imageOnly, outOfSyllabus. */
 var app=document.getElementById("app"),INDEX=[],POOL={},Q=[],i=0,picks=[];
+/* Questions come from GitHub Pages first, so you can add or remove them there without a new APK.
+   If the site is offline or not published yet, the app uses the last saved copy, then the copy inside the app. */
+var REMOTE="https://ranavanshi.github.io/Quiziee_V2/",CK="neetData1";
+function abs(base,u){return u&&base&&!/^(https?:|data:)/.test(u)?base+u:u}
+function getJSON(u){return new Promise(function(ok,no){
+  var t=setTimeout(function(){no(0)},8000);
+  fetch(u,{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){clearTimeout(t);ok(d)},function(e){clearTimeout(t);no(e)});
+})}
+function cacheGet(k){try{var v=JSON.parse(localStorage.getItem(CK+":"+k)||"null");return v&&v.list?v:null}catch(e){return null}}
+function cachePut(k,v){try{localStorage.setItem(CK+":"+k,JSON.stringify(v))}catch(e){}}
+/* GitHub Pages, then the saved copy, then the file inside the app. Gives the question list
+   with absolute picture links. */
+function load(path,key){
+  var local=function(){return getJSON(path).then(function(d){return{base:"",list:d}})},clean=function(v){
+    v.list.forEach(function(x){if(x.image)x.image=abs(v.base,x.image)});return v.list};
+  return getJSON(REMOTE+path).then(function(d){var v={base:REMOTE,list:d};cachePut(key,v);return v})
+  .catch(function(){return cacheGet(key)||local()}).then(clean);
+}
 function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
 function shuffle(a){for(var n=a.length-1;n>0;n--){var j=Math.floor(Math.random()*(n+1)),t=a[n];a[n]=a[j];a[j]=t}return a}
 function isRight(x,k){return x.answers?x.answers.indexOf(k)>=0:k===x.answer}
@@ -186,8 +204,8 @@ function dash(){
       }).join('');
   }).catch(function(){document.getElementById("dl").textContent="Could not load results. Check your internet and try again."});
 }
-fetch("data/index.json").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){INDEX=d;boot()})
-.catch(function(){app.innerHTML='<h1>NEET PYQ Practice</h1><p class="info">Could not load data/index.json. Host this folder online (or open it through a web server) with the data and img folders next to index.html.</p>'});
+load("data/index.json","index").then(function(d){INDEX=d;boot()})
+.catch(function(){app.innerHTML='<h1>NEET PYQ Practice</h1><p class="info">Could not load the question list. Check your internet connection, then open the app again.</p>'});
 
 function home(){
   stopTimer();
@@ -200,7 +218,8 @@ function home(){
    '<label><input type="checkbox" id="wro"> Only my past mistakes ('+WR.length+')</label><br>'+
    '<label><input type="checkbox" id="shuf"> Shuffle questions</label><br>'+
    '<label><input type="checkbox" id="oos" checked> Include out-of-syllabus questions (2021+ papers)</label>'+
-   '<button class="btn" id="go">Start</button>';
+   '<button class="btn" id="go">Start</button>'+
+   '<button class="btn alt" id="off">Save pictures for offline use</button><p class="info" id="offs"></p>';
   document.getElementById("go").onclick=begin;
   var dbb=document.getElementById("db");if(dbb)dbb.onclick=dash;
   var lgb=document.getElementById("lg");if(lgb)lgb.onclick=function(){GUEST=false;authScreen()};
@@ -209,12 +228,15 @@ function home(){
     if(!window.caches){st.textContent="Offline saving is not supported in this browser.";return}
     st.textContent="Preparing...";
     loadPapers("ALL",function(all){
-      var urls=all.filter(function(x){return x.image}).map(function(x){return x.image}),done=0;
+      var urls=all.filter(function(x){return x.image}).map(function(x){return x.image}),done=0,bad=0;
       caches.open("neet-v2").then(function(c){
         (function next(){
-          if(done>=urls.length){st.textContent="Saved. All "+urls.length+" pictures now work offline.";return}
+          if(done>=urls.length){
+            st.textContent=bad?"Saved "+(urls.length-bad)+" of "+urls.length+" pictures. "+bad+" failed. Check your internet and try again.":"Saved. All "+urls.length+" pictures now work offline.";
+            return;
+          }
           var batch=urls.slice(done,done+8);
-          Promise.all(batch.map(function(u){return c.match(u).then(function(h){return h||c.add(u)}).catch(function(){})}))
+          Promise.all(batch.map(function(u){return c.match(u).then(function(h){return h||c.add(u)}).catch(function(){bad++})}))
           .then(function(){done+=batch.length;st.textContent="Saving "+Math.min(done,urls.length)+" of "+urls.length+"...";next()});
         })();
       });
@@ -222,11 +244,12 @@ function home(){
   };
   document.getElementById("th").onclick=function(){TH=TH==="auto"?"dark":TH==="dark"?"light":"auto";sv("neetTheme",TH);theme();this.textContent="Theme: "+TH};
 }
+function getPaper(p){return load(p.file,"p:"+p.id)}
 function loadPapers(id,cb){
   var list=id==="ALL"?INDEX:INDEX.filter(function(p){return p.id===id}),left=list.length,out=[];
   list.forEach(function(p){
     if(POOL[p.id]){out=out.concat(POOL[p.id]);if(--left===0)cb(out);return}
-    fetch(p.file).then(function(r){return r.json()}).then(function(d){POOL[p.id]=d;out=out.concat(d)}).catch(function(){})
+    getPaper(p).then(function(d){POOL[p.id]=d;out=out.concat(d)}).catch(function(){})
     .then(function(){if(--left===0)cb(out)});
   });
 }
