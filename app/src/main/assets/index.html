@@ -60,9 +60,11 @@ table{width:100%;border-collapse:collapse;margin:14px 0}td,th{padding:8px;border
 /* Data: data/index.json lists papers; each is data/<id>.json. Question: id, paper, year, n, subject, q, options[4],
    answer (0-3), answers (optional list, any accepted), image, imageOnly, outOfSyllabus. */
 var app=document.getElementById("app"),INDEX=[],POOL={},Q=[],i=0,picks=[];
-/* Questions come from GitHub Pages first, so you can add or remove them there without a new APK.
-   If the site is offline or not published yet, the app uses the last saved copy, then the copy inside the app. */
-var REMOTE="https://ranavanshi.github.io/Quiziee_V2/",CK="neetData1";
+/* Questions come from GitHub first, so you can add or remove them there without a new APK.
+   The first link is the raw file on GitHub; the second is GitHub Pages, used when that works.
+   If both are offline, the app uses the last saved copy, then the copy inside the app. */
+var REMOTES=["https://raw.githubusercontent.com/Ranavanshi/Quiziee_V2/main/app/src/main/assets/",
+             "https://ranavanshi.github.io/Quiziee_V2/"],CK="neetData1";
 function abs(base,u){return u&&base&&!/^(https?:|data:)/.test(u)?base+u:u}
 function getJSON(u){return new Promise(function(ok,no){
   var t=setTimeout(function(){no(0)},8000);
@@ -70,13 +72,18 @@ function getJSON(u){return new Promise(function(ok,no){
 })}
 function cacheGet(k){try{var v=JSON.parse(localStorage.getItem(CK+":"+k)||"null");return v&&v.list?v:null}catch(e){return null}}
 function cachePut(k,v){try{localStorage.setItem(CK+":"+k,JSON.stringify(v))}catch(e){}}
-/* GitHub Pages, then the saved copy, then the file inside the app. Gives the question list
-   with absolute picture links. */
+/* The GitHub links in turn, then the saved copy, then the file inside the app. Gives the
+   question list with absolute picture links. */
 function load(path,key){
   var local=function(){return getJSON(path).then(function(d){return{base:"",list:d}})},clean=function(v){
-    v.list.forEach(function(x){if(x.image)x.image=abs(v.base,x.image)});return v.list};
-  return getJSON(REMOTE+path).then(function(d){var v={base:REMOTE,list:d};cachePut(key,v);return v})
-  .catch(function(){return cacheGet(key)||local()}).then(clean);
+    v.list.forEach(function(x){if(x.image)x.image=abs(v.base,x.image)});return v.list},
+    remote=function(n){
+      if(n>=REMOTES.length)return Promise.reject(0);
+      return getJSON(REMOTES[n]+path).then(function(d){
+        var v={base:REMOTES[n],list:d};cachePut(key,v);return v;
+      },function(){return remote(n+1)});
+    };
+  return remote(0).catch(function(){return cacheGet(key)||local()}).then(clean);
 }
 function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
 function shuffle(a){for(var n=a.length-1;n>0;n--){var j=Math.floor(Math.random()*(n+1)),t=a[n];a[n]=a[j];a[j]=t}return a}
